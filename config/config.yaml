@@ -1,0 +1,40 @@
+application:
+  name: contract_review_system
+
+input:
+  source_path: data/contracts 
+
+output:
+  output_path: output
+  raw_response: cache
+  parsed_response: parsed
+  excel_path: saved_excel
+  log_path: logs
+
+cache:
+  cache_version: v4
+
+llm:
+  openai_api_key_name: "OPENAI_API_KEY"
+  provider: openai
+  model: "gpt-5.4-mini"
+
+retry:
+  max_attempts: 3
+  initial_delay: 2
+  max_delay: 30
+
+
+model:
+  gpt-5.4-mini:
+    input_token_cost: 0.75     # USD per 1M input tokens
+    output_token_cost: 4.50    # USD per 1M input tokens
+
+
+review:
+  keyword_patterns:
+    non_compete:
+      - "not compete|non-?compet|competing product|competitor"
+
+limit:
+  max_cost_usd: 1.0

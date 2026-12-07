@@ -1,0 +1,8 @@
+.env
+venv/
+output/
+__pycache__/
+data/
+logs/
+misses.xlsx
+explore.ipynb
