@@ -4,29 +4,23 @@ This project is an LLM pipeline that reads commercial contract text files (from 
 
 ## Results
 
-The pipeline was evaluated against CUAD's expert labels on 60 contracts.
-15 of them were not used while writing the prompts and validation rules
-(the held-out set), so those are the fairest results.
+The pipeline was evaluated against CUAD's expert labels on 60 contracts. 15 of them were not used while writing the prompts and validation rules (the held-out set), so those are the fairest results.
 
-**Held-out set: 15 contracts, 120 clause checks**
+### Held-out set: 15 contracts, 120 clause checks
 
 | Metric | Result |
 |---|---|
-| Accuracy | 96.7% (116 of 120) |
+| Accuracy | 0.967 (116 of 120) |
 | Precision | 1.000 |
 | Recall | 0.938 |
 
-Precision means: when the pipeline says a clause exists, how often it is correct.
-Recall means: of the clauses that really exist, how many it finds.
+Precision means: when the pipeline says a clause exists, how often it is correct. Recall means: of the clauses that really exist, how many it finds.
 
-**Extracted values**
+### Extracted values
 
-For clauses that both the pipeline and CUAD marked as present, 97.4% of the
-extracted values (225 of 231) were supported by the annotated text, after
-manually reviewing the mismatches.
+For clauses that both the pipeline and CUAD marked as present, 97.4% of the extracted values (225 of 231) were supported by the annotated text, after manually reviewing the mismatches.
 
-**Per clause: all 60 contracts**
-
+### Per clause: all 60 contracts
 
 | Clause | TP | FP | FN | TN | Accuracy | Precision | Recall |
 |---|---|---|---|---|---|---|---|
@@ -38,14 +32,13 @@ manually reviewing the mismatches.
 | parties | 60 | 0 | 0 | 0 | 1.000 | 1.000 | 1.000 |
 | renewal_term | 15 | 1 | 0 | 44 | 0.983 | 0.938 | 1.000 |
 | termination_for_convenience | 15 | 3 | 4 | 38 | 0.883 | 0.833 | 0.789 |
-| **All** | 283 | 12 | 14 | 171 | 0.946 | 0.959 | 0.953 |
+| **All** | **283** | **12** | **14** | **171** | **0.946** | **0.959** | **0.953** |
 
-
-45 of these 60 contracts were used while tuning, so these numbers are more
-optimistic than the held-out results above. `non_compete` and
-`termination_for_convenience` have the lowest recall; see Known limitations.
+45 of these 60 contracts were used while tuning, so these numbers are more optimistic than the held-out results above. `non_compete` and `termination_for_convenience` have the lowest recall; see Known limitations.
 
 ## How it works
+
+The schema is defined once; the remaining steps run for every contract.
 
 1. Define a pydantic schema for the 8 clauses. It sets the fields the model must return and the rules for each clause.
 2. Load the contract text.
@@ -57,17 +50,18 @@ optimistic than the held-out results above. `non_compete` and
 
 ## Setup and usage
 
-### 1. Clone the repo and create a vertual environment
+### 1. Clone the repo and create a virtual environment
 
 ```
 git clone https://github.com/siddhant-sihare/contract-review-assistant.git
-cd contract-review-pipline
+cd contract-review-assistant
 python -m venv venv
 venv\Scripts\activate
 ```
+
 On macOS or Linux, activate with `source venv/bin/activate` instead.
 
-### 2. Install the package
+### 2. Install the packages
 
 ```
 pip install -r requirements.txt
