@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from src.data_loader import load_data
-from evaluate import load_cuad, build_answer_key, merge_key_with_result
+from evaluation.evaluate import load_cuad, build_answer_key, merge_key_with_result
 from validator import (
     add_review_flags,
     check_consistency,

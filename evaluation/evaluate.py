@@ -1,5 +1,4 @@
 from pathlib import Path
-from src.config_loader import config_loader
 from src.data_loader import load_data
 import json
 import pandas as pd
