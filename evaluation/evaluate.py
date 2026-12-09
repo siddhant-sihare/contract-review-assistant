@@ -341,45 +341,47 @@ if __name__ == "__main__":
 
     cuad_df = build_answer_key(load_cuad("data"), "data/contracts")
     merged_df = merge_key_with_result(cuad_df, NEW_RESULT)
-    clauses = [
-        "governing_law",
-        "agreement_date",
-        "expiration_date",
-        "renewal_term",
-    ]
-    gl = merged_df[merged_df["clause"].isin(clauses)]
-    unmatched, matched, checked = score_values(gl)
-    print(checked, matched)
-    for row in unmatched:
-        print(row["contract"])
-        print("value:   ", row["value"])
-        print("key_text:", row["key_text"])
-        print("-" * 40)
-    print(f"Unmatched title: {check_title(load_cuad('data'), 'data/contracts')}")
-    print(f"Unmatched text: {check_text_matches(load_cuad('data'), 'data/contracts')}")
-    old_df = pd.read_excel(OLD_RESULT)
-    new_df = pd.read_excel(NEW_RESULT)
+    # clauses = [
+    #     "governing_law",
+    #     "agreement_date",
+    #     "expiration_date",
+    #     "renewal_term",
+    # ]
+    # gl = merged_df[merged_df["clause"].isin(clauses)]
+    # unmatched, matched, checked = score_values(gl)
+    # print(checked, matched)
+    # for row in unmatched:
+    #     print(row["contract"])
+    #     print("value:   ", row["value"])
+    #     print("key_text:", row["key_text"])
+    #     print("-" * 40)
+    # print(f"Unmatched title: {check_title(load_cuad('data'), 'data/contracts')}")
+    # print(f"Unmatched text: {check_text_matches(load_cuad('data'), 'data/contracts')}")
 
-    pa = merged_df[merged_df["clause"] == "parties"]
-    unmatched, matched, checked = score_values(pa, match_func=parties_check)
-    print(checked, matched)
-    for row in unmatched:
-        print(row["contract"])
-        print("value:   ", row["value"])
-        print("key_text:", row["key_text"])
-        print("-" * 40)
+    # pa = merged_df[merged_df["clause"] == "parties"]
+    # unmatched, matched, checked = score_values(pa, match_func=parties_check)
+    # print(checked, matched)
+    # for row in unmatched:
+    #     print(row["contract"])
+    #     print("value:   ", row["value"])
+    #     print("key_text:", row["key_text"])
+    #     print("-" * 40)
 
     # Held-out contracts: those in the new run that were not in the old run.
-    old_title = old_df["contract"].unique()
-    new_title = [t for t in new_df["contract"].unique() if not t in old_title]
-    print(len(new_title))
-    subset_df = merged_df[merged_df["contract"].isin(new_title)]
-    score_df = score_result(subset_df)
+    # old_df = pd.read_excel(OLD_RESULT)
+    # new_df = pd.read_excel(NEW_RESULT)
+    # old_title = old_df["contract"].unique()
+    # new_title = [t for t in new_df["contract"].unique() if not t in old_title]
+    # print(len(new_title))
+    # subset_df = merged_df[merged_df["contract"].isin(new_title)]
+    # score_df = score_result(subset_df)
+    # print(score_df)
+
+    # misses = subset_df[(subset_df["key_found"] == True) & (subset_df["found"] == False)]
+    # print(len(misses))  # should be 4
+    # print(misses[["contract", "clause", "needs_review", "review_reason"]])
+
+    # print(subset_df["needs_review"].sum())
+
+    score_df = score_result(merged_df)
     print(score_df)
-
-    misses = subset_df[(subset_df["key_found"] == True) & (subset_df["found"] == False)]
-    print(len(misses))  # should be 4
-    print(misses[["contract", "clause", "needs_review", "review_reason"]])
-
-    print(subset_df["needs_review"].sum())
-    misses.to_excel("misses.xlsx", index=False)
