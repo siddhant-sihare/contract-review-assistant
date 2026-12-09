@@ -4,7 +4,24 @@ import pandas as pd
 import hashlib
 
 
+# Window's path break above ~260 characters, so shorten the filename
 def safe_name(name, max_len=100):
+    """
+    Shorten a long contract name so it can be used safely in a file name.
+
+    Windows fails on paths longer than about 260 characters. If the name is
+    longer than max_len, keep its first max_len characters and add a short hash
+    of the full name, so two long names with the same start stay different.
+    The same name always gives the same result, so cache lookups still match.
+
+    Parameters:
+        name: Contract name (file stem) to use in a file name.
+        max_len: Number of characters kept from a long name. Default 100.
+
+    Returns:
+        The name unchanged if it is max_len characters or fewer; otherwise
+        the first max_len characters + "_" + an 8-character hash.
+    """
     if len(name) <= max_len:
         return name
     short_hash = hashlib.md5(name.encode()).hexdigest()[:8]
